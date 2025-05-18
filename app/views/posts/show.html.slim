@@ -1,0 +1,17 @@
+= turbo_stream_from @post
+
+.card
+  .card-header
+    .d-flex.justify-content-between
+      h5.text-uppercase = @post.title
+      .btn-group
+        = link_to "Back to posts", posts_path, class: "btn btn-sm btn-secondary"
+        = link_to "Edit this post", edit_post_path(@post), class: "btn btn-sm btn-primary ms-1", data: { "turbo-frame": "post_body" }
+        = button_to "Destroy this post", @post, method: :delete, class: "btn btn-sm btn-danger ms-1"
+  .card-body
+    = turbo_frame_tag "post_body"
+      = render @post
+
+h2.mt-3 Comments
+.container.rounded.bg-info.p-4.bg-opacity-10
+  = render "comments/comments", post: @post

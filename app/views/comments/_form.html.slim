@@ -1,0 +1,6 @@
+= form_with(model: [post, Comment.new]) do |form|
+  div
+    = form.label :content, style: "display: block", class: "form-label mb-2 fw-bold"
+    = form.rich_text_area :content
+  div
+    = form.submit class: "btn btn-primary mt-2"

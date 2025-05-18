@@ -1,0 +1,21 @@
+= form_with(model: post) do |form|
+  - if post.errors.any?
+    div style="color: red"
+      h6
+        = pluralize(post.errors.count, "error")
+        |  prohibited this post from being saved:
+
+        ul
+          - post.errors.each do |error|
+            li = error.full_message
+  .row
+    .col-md-12.mb-2
+      = form.label :title, style: "display: block"
+      = form.text_field :title
+
+    .col-md-12
+      = form.label :body, style: "display: block"
+      = form.rich_textarea :body
+  .mt-2
+    = form.submit class: "btn btn-success"
+    = link_to "Show this post", post, class: "btn btn-secondary ms-2" if post.persisted?

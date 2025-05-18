@@ -1,0 +1,7 @@
+div id="#{dom_id(comment)}" class="mb-2"
+  = comment.content
+  .d-flex.justify-content-between
+    .small.text-muted.fst-italic
+      = local_time_ago(comment.created_at)
+    = button_to "Delete", post_comment_path(comment.post, comment), method: :delete, class: "btn btn-sm btn-danger ms-2"
+  hr

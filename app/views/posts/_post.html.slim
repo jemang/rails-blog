@@ -1,0 +1,9 @@
+div id="#{dom_id(post)}"
+
+  h2.fw-bold = post.title
+  .small.text-muted.ms-2
+    = local_time_ago(post.created_at)
+  - if  params[:action] == "show"
+    p.mt-4 = post.body
+  - else
+    p.mt-4 = post.body.to_plain_text.truncate(70)
